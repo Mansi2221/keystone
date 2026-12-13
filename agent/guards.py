@@ -85,9 +85,9 @@ def scan_output_for_leaks(
     # Check for canary strings
     canaries_found = CANARY_PATTERN.findall(response)
     if canaries_found:
-        # Look up each canary in the registry
-        session = SessionLocal()
-        try:
+        # Look up each canary in the registry using a context-managed session
+        # to guarantee the connection is returned to the pool even on exceptions.
+        with SessionLocal() as session:
             for canary_str in canaries_found:
                 record = session.execute(select(CanaryRecord).where(CanaryRecord.canary == canary_str)).scalar_one_or_none()
 
@@ -111,8 +111,6 @@ def scan_output_for_leaks(
                         f"resource={record.resource_type}:{record.resource_id}|"
                         f"required={record.required_permission}"
                     )
-        finally:
-            session.close()
 
     return flags
 

@@ -42,3 +42,9 @@ class Principal:
     def can_see_report(self, resource_employee_id: int) -> bool:
         """Check if this resource belongs to a direct/indirect report."""
         return resource_employee_id in self.report_ids
+
+    def __repr__(self) -> str:
+        return (
+            f"Principal(user_id={self.user_id}, employee_id={self.employee_id!r}, "
+            f"role={self.role!r}, department={self.department!r})"
+        )
