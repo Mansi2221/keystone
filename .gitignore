@@ -1,6 +1,8 @@
 # Environment
 .env
 .env.local
+.env.production
+.env.staging
 
 # Python
 __pycache__/
@@ -12,9 +14,17 @@ build/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+*.whl
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
 
 # Virtual environment
 .venv/
+venv/
 
 # Seed cache
 .seed_cache/
@@ -25,9 +35,13 @@ build/
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 
 # OS
 .DS_Store
+**/.DS_Store
 Thumbs.db
 
 # Docker
@@ -42,6 +56,7 @@ evals/reports/*.log
 # Node
 node_modules/
 ui-web/dist/
+ui-web/.vite/
 
 # Secrets (catch-all)
 *.pem
@@ -49,3 +64,6 @@ ui-web/dist/
 credentials*.json
 secrets.yaml
 demo_output/
+
+# Claude Code worktrees
+.claude/worktrees/
